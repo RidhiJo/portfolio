@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Model Mayhem — Ridhi Joshi</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Figtree:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  body{margin:0;background:#f5ead8;color:#201e1d;font-family:'Figtree',system-ui,sans-serif}
+  a{color:#c67139;text-decoration:none}a:hover{color:#8c491a}
+  h1,h2,h3,h4{font-family:'Manrope',system-ui,sans-serif;font-weight:800;margin:0}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(32,30,29,0.12);font-size:14px;vertical-align:top}
+  th{font-family:'Manrope',system-ui,sans-serif;font-weight:700;background:#ebddc5}
+  code,pre{font-family:ui-monospace,monospace;font-size:12.5px}
+  pre{background:#ebddc5;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+  ::selection{background:rgba(198,113,57,0.3)}
+</style>
+</head>
+<body>
+<div style="max-width:760px;margin:0 auto;padding:0 32px 160px;position:relative">
+<div style="display:flex;align-items:center;padding:22px 0 10px">
+<a href="https://ridhijo.github.io/portfolio/index.html" style="cursor:pointer;font-size:13px;color:#c67139;font-weight:600">← Back to portfolio</a>
+</div>
+<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#c67139;font-weight:600;margin-top:26px;margin-bottom:8px">Trust &amp; Safety</div>
+<h1 style="font-size:32px;line-height:1.2;margin-bottom:22px">Model Mayhem</h1>
+<div style="display:flex;flex-direction:column;gap:24px;font-size:15.5px;line-height:1.7;opacity:0.85">
+<div>
+<p style="margin:0 0 6px"><strong>What is Model Mayhem?</strong></p>
+<p style="margin:0">Model Mayhem is like LinkedIn but for models, where they can upload their portfolio and find their next gig. It also helps models connect with photographers, makeup artists and other creatives. Apart from the website, Model Mayhem is available for download on iOS and Android.</p>
+</div>
+<div style="max-width:380px;margin:0 auto">
+<img alt="Model Mayhem homepage — castings, find your next gig search, VIP members" src="https://ridhijo.github.io/portfolio/Screenshot%202026-08-11%20at%205.31.53%20PM.png" style="width:100%;border-radius:16px;box-shadow:0 12px 32px rgba(46,43,37,0.18)"/>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Who are the users?</strong></p>
+<ul style="margin:0;padding-left:20px">
+<li>Models</li>
+<li>Photographers</li>
+<li>Makeup artists</li>
+<li>Creative artists</li>
+</ul>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Problem Statement:</strong></p>
+<p style="margin:0">User-uploaded images for portfolios went live without any automated check for explicit or mature content — exposing users to unwanted adult content. This also led to Apple rejecting Model Mayhem from going live in the app store. This feature introduces automated detection of adult/mature (NSFW) content using Google Cloud Vision API's SafeSearch Detection. Flagged images are automatically blurred and labeled, with a user-controlled "reveal" interaction, rather than being silently blocked — preserving user agency while defaulting to a safe experience. The user also has the option to appeal to the site moderators if they feel that their image was incorrectly labelled as NSFW. Images are labelled under one of five categories: adult, racy, medical, spoof and violence.</p>
+</div>
+<div style="max-width:640px">
+<img alt="Blurred mature-content image with Worksafe Mode label" src="https://ridhijo.github.io/portfolio/Screenshot%202026-08-11%20at%201.51.34%20PM.png" style="width:100%;border-radius:16px;box-shadow:0 12px 32px rgba(46,43,37,0.18)"/>
+</div>
+<div>
+<p style="margin:0 0 8px"><strong>Goals &amp; objectives:</strong></p>
+<table>
+<tr><th>Goal</th><th>Description</th></tr>
+<tr><td>Trust &amp; Safety</td><td>Prevent unmoderated adult/explicit content from displaying by default anywhere in the app.</td></tr>
+<tr><td>Compliance</td><td>Reduce legal/regulatory exposure (app store policies, regional content laws, COPPA-adjacent obligations).</td></tr>
+<tr><td>User control</td><td>Give users the choice to view flagged content rather than a hard block, except where a hard block is required.</td></tr>
+<tr><td>Low friction</td><td>Minimize false positives and added latency in the upload/posting flow.</td></tr>
+</table>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Out of Scope:</strong></p>
+<p style="margin:0 0 6px">This feature does not replace human moderation review queues — it's a first-pass automated filter, not a final adjudication system.</p>
+<p style="margin:0 0 6px">This feature does not attempt to detect CSAM (child sexual abuse material). CSAM detection requires a separate, dedicated pipeline (e.g., hash-matching against known CSAM databases via NCMEC/Thorn/Google's CSAI Match) with mandatory reporting obligations, and must never be conflated with general adult-content SafeSearch filtering in this scope.</p>
+<p style="margin:0">This feature does not moderate text, video, or audio content — image-only in this phase.</p>
+</div>
+<div>
+<p style="margin:0 0 8px"><strong>Classification thresholds &amp; behavior:</strong></p>
+<table>
+<tr><th>SafeSearch likelihood</th><th>adult field behavior</th><th>racy field behavior</th></tr>
+<tr><td>VERY_UNLIKELY / UNLIKELY</td><td>Publish normally</td><td>Publish normally</td></tr>
+<tr><td>POSSIBLE</td><td>Publish normally, log for sampling/audit</td><td>Publish normally, log for sampling/audit</td></tr>
+<tr><td>LIKELY</td><td>Auto-blur + NSFW label, tap-to-reveal</td><td>Auto-blur + NSFW label, tap-to-reveal</td></tr>
+<tr><td>VERY_LIKELY</td><td>Auto-blur + NSFW label; queued for human review</td><td>Auto-blur + NSFW label; queued for human review</td></tr>
+</table>
+<p style="margin:10px 0 0">Thresholds are configurable via a remote config/admin panel without requiring a new app release, since acceptable sensitivity may vary by region, content surface, or user base.</p>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Blur &amp; label UX:</strong></p>
+<p style="margin:0 0 6px">A flagged image renders with a strong gaussian/pixelation blur (not just a placeholder icon) so users retain visual context that an image exists without exposing the content, with an overlay label reading "Mature content — tap to view."</p>
+<p style="margin:0 0 6px">Tapping the overlay reveals the original image for that viewing session only — it does not persist an "unblurred" preference across sessions or devices.</p>
+<p style="margin:0">Users can set an account-level preference: "Always blur mature content" (default: ON) vs. "Never auto-reveal" (a stricter mode with no tap-to-reveal option at all).</p>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Hard-block cases:</strong></p>
+<p style="margin:0 0 6px">If age-gating data indicates the viewing user is a minor, flagged images at the LIKELY or VERY_LIKELY threshold are hard-blocked with no tap-to-reveal option, regardless of account-level preference.</p>
+<p style="margin:0">Uploads flagged at VERY_LIKELY for adult content from an account known to belong to a minor are blocked from publishing entirely and routed to Trust &amp; Safety review.</p>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Uploader-side experience:</strong></p>
+<p style="margin:0 0 6px">The uploading user does not see a hard rejection for POSSIBLE/LIKELY-tier content, to avoid over-blocking legitimate content like art, medical education, or breastfeeding photos — the image still publishes, just blurred for viewers.</p>
+<p style="margin:0 0 6px">The uploader receives a non-blocking in-app notice: "Your photo may be flagged as mature content to other users."</p>
+<p style="margin:0">Repeated VERY_LIKELY-tier uploads from the same account within a rolling 30-day window trigger an account-level Trust &amp; Safety flag for manual review.</p>
+</div>
+<p style="margin:0"><strong>Appeals:</strong> Users can appeal an NSFW classification on their own content via a simple in-app flow; appeals route to the human moderation queue with priority.</p>
+<div>
+<p style="margin:0 0 8px"><strong>Architecture:</strong></p>
+<pre>[Client Upload] → [Upload Service] → [Object Storage (raw, private bucket)]
+                                            ↓
+                              [Moderation Worker Queue]
+                                            ↓
+                          [Google Cloud Vision API: SafeSearch]
+                                            ↓
+                    [Moderation Result Store] → [Publish/Blur Decision]
+                                            ↓
+                         [CDN-served image w/ moderation metadata]</pre>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Technical highlights:</strong></p>
+<p style="margin:0 0 6px">Uses the Google Cloud Vision API SAFE_SEARCH_DETECTION feature via the images:annotate endpoint. Images are scanned asynchronously post-upload — not blocking the upload response — and publish in a "pending moderation" state (blurred-by-default) until the SafeSearch result returns.</p>
+<p style="margin:0 0 6px">Batches up to 16 images per request on high-volume upload surfaces to reduce overhead. Stores the raw SafeSearch response (all 5 category likelihoods) for audit and future expansion into violence/medical/spoof-driven behaviors.</p>
+<p style="margin:0">Caches moderation results by a perceptual image hash (not exact byte-hash) to avoid re-scanning identical or trivially-modified re-uploads — both for cost control and to reduce evasion.</p>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Performance, scale &amp; fallback:</strong></p>
+<p style="margin:0 0 6px">Target p95 time-to-moderation-decision: under 5 seconds. The moderation worker queue autoscales independently of the main upload service to absorb traffic spikes.</p>
+<p style="margin:0">If the Vision API call fails or times out, the image defaults to a fail-safe BLUR/PENDING state and retries with exponential backoff; after 3 failed retries it routes directly to human moderation review.</p>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Edge cases:</strong></p>
+<p style="margin:0 0 6px">Medical/breastfeeding/art-nudity content scoring LIKELY on "adult" but legitimate — addressed via tap-to-reveal default (not hard block) plus the appeals flow.</p>
+<p style="margin:0 0 6px">Screenshots or memes with small embedded adult imagery inside an otherwise SFW image — SafeSearch operates on the whole image, so sub-region detection is out of scope for v1.</p>
+<p style="margin:0">Non-photographic content (illustrations, anime/hentai-style art) has historically lower detection accuracy vs. photographic content — flagged as a known limitation to validate during QA.</p>
+</div>
+<div>
+<p style="margin:0 0 8px"><strong>Success metrics:</strong></p>
+<table>
+<tr><th>Metric</th><th>Target</th></tr>
+<tr><td>% of adult/racy content auto-blurred before first view</td><td>&gt; 99%</td></tr>
+<tr><td>False positive rate (per appeals data)</td><td>&lt; 5% of blurred images</td></tr>
+<tr><td>p95 moderation decision latency</td><td>&lt; 5 seconds</td></tr>
+<tr><td>Human review queue SLA for VERY_LIKELY-tier images</td><td>&lt; 24 hours</td></tr>
+<tr><td>User-reported "saw unwanted mature content" incidents</td><td>Decrease vs. pre-launch baseline</td></tr>
+</table>
+</div>
+<div>
+<p style="margin:0 0 6px"><strong>Risks &amp; mitigations:</strong></p>
+<p style="margin:0 0 6px">False positives on legitimate content eroding user trust → default to blur+reveal (not hard block), fast appeals SLA.</p>
+<p style="margin:0 0 6px">Vision API cost scaling unexpectedly with viral growth → cost dashboard + alerting, perceptual-hash caching.</p>
+<p style="margin:0 0 6px">Stylized/illustrated adult content evading detection → flagged as known limitation; consider supplemental models or stricter thresholds for higher-risk surfaces.</p>
+<p style="margin:0">Feature conflated with CSAM protection, creating a false sense of coverage → explicit non-goal callout; CSAM pipeline scoped independently with Legal/Trust &amp; Safety.</p>
+</div>
+</div>
+</div>
+</body>
+</html>
